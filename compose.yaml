@@ -107,6 +107,8 @@ services:
     build:
       context: ./
       target: client-dev
+    ports:
+      - 5173:5173
     develop:
       watch:
         - path: ./client/src
@@ -144,9 +146,10 @@ services:
       MYSQL_DATABASE: todos
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
 
   ###################################################
   # Service: phpmyadmin
