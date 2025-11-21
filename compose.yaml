@@ -109,6 +109,8 @@ services:
       target: client-dev
     ports:
       - 5173:5173
+    volumes:
+    - ./client:/usr/local/app
     develop:
       watch:
         - path: ./client/src
